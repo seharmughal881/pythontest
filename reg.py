@@ -34,14 +34,23 @@
 # decision=model.predict([[5000000]])
 # print(decision)
 
-from sklearn.ensemble import RandomForestClassifier
-import numpy as np
- #input
-x=np.array([[1],[2],[3],[4],[5],[6]])
-# output
-y=np.array([1,0,1,0,1,0])
-model= RandomForestClassifier(n_estimators=6)
-model.fit(x,y)
-predict=model.predict([[3]])
-print(predict)
+# from sklearn.ensemble import RandomForestClassifier
+# import numpy as np
+#  #input
+# x=np.array([[1],[2],[3],[4],[5],[6]])
+# # output
+# y=np.array([1,0,1,0,1,0])
+# model= RandomForestClassifier(n_estimators=6)
+# model.fit(x,y)
+# predict=model.predict([[3]])
+# print(predict)
+
+from transformers import pipeline
+
+model = pipeline("sentiment-analysis")
+
+result = model("I hate Artificial Intelligence")
+print(result)
+
+
 
